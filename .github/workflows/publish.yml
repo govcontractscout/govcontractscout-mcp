@@ -9,6 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      # npm trusted publishing (OIDC): lets `npm publish` authenticate without
+      # a long-lived NPM_TOKEN. Requires the trusted publisher configured on
+      # npmjs.com for this repo + workflow.
+      id-token: write
 
     steps:
       - name: Checkout code
@@ -59,8 +63,8 @@ jobs:
           else
             npm publish
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        # No NODE_AUTH_TOKEN: npm CLI uses the GitHub OIDC token (trusted
+        # publishing). Bypass-2FA tokens stop direct publishing 2027-02-28.
 
       - name: Install mcp-publisher
         run: |
