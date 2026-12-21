@@ -97,4 +97,7 @@ jobs:
           exit 1
 
       - name: Publish server to MCP Registry
-        run: ./mcp-publisher publish
+        # --skip-existing: re-running a tag whose version is already in the
+        # registry (e.g. npm publish succeeded, registry step failed) should be
+        # a no-op, not a 400 duplicate-version failure.
+        run: ./mcp-publisher publish --skip-existing
